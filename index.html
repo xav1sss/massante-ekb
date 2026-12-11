@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Massante — SPA-программы для двоих, массаж и STYX в Екатеринбурге | Фурманова, 103</title>
+  <meta name="description" content="SPA-студия Massante на ул. Фурманова, 103 в Екатеринбурге. Рейтинг 4.9 на 2ГИС (178 отзывов). Романтические программы для двоих со свечами и шампанским, массаж тела и лица, виски-пеленание STYX. Онлайн-запись YCLIENTS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #FBF7F2;
+      --cream: #F3EAE0;
+      --card: #FFFFFF;
+      --wine: #4A1E28;
+      --wine-dk: #33131B;
+      --wine-soft: #F6E9EC;
+      --ink: #221719;
+      --muted: #6C5A5E;
+      --gold: #C29662;
+      --line: #E6D8CC;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.58;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Split Editorial Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-in { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; letter-spacing: 0.14em; color: var(--wine); font-weight: 600; }
+    .nav { display: none; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .nav a:hover { color: var(--wine); }
+    @media (min-width: 860px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
+      background: var(--wine); color: #FBF7F2; border: 1px solid var(--wine);
+      transition: 0.18s ease; white-space: nowrap;
+    }
+    .btn:hover { background: var(--wine-dk); border-color: var(--wine-dk); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #1E1315; }
+    .btn-gold:hover { background: #B0834F; border-color: #B0834F; }
+    .btn-out { background: transparent; color: var(--wine); border-color: var(--line); }
+    .btn-out:hover { border-color: var(--wine); background: var(--card); }
+    .btn-sm { padding: 8px 16px; font-size: 12.5px; }
+
+    /* Full-Bleed Split Hero: Ivory Left / Deep Burgundy Right */
+    .hero-split {
+      display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 920px) { .hero-split { grid-template-columns: 1.15fr 0.85fr; } }
+    .hero-left {
+      padding: 64px 24px 68px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    @media (min-width: 920px) {
+      .hero-left { padding: 84px 56px 84px max(24px, calc((100vw - 1180px)/2 + 22px)); }
+    }
+    .kicker {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--wine); font-weight: 700; margin-bottom: 18px;
+    }
+    .hero-left h1 {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5.6vw, 68px);
+      line-height: 1.02; margin: 0 0 22px; font-weight: 500;
+    }
+    .hero-left h1 em { font-style: italic; color: var(--wine); }
+    .hero-left p { color: var(--muted); font-size: 15.5px; max-width: 520px; margin: 0 0 32px; }
+
+    .hero-right {
+      background: var(--wine); color: #FBF7F2;
+      padding: 52px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    }
+    @media (min-width: 920px) {
+      .hero-right { padding: 72px max(24px, calc((100vw - 1180px)/2 + 22px)) 72px 48px; }
+    }
+    .duo-preview {
+      border: 1px solid rgba(251,247,242,0.2); padding: 26px; background: rgba(255,255,255,0.04);
+    }
+    .duo-preview-tag {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold); font-weight: 700; margin-bottom: 10px;
+    }
+    .duo-preview h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.12; margin: 0 0 12px; color: #fff; }
+    .duo-preview ul { margin: 0 0 20px; padding-left: 18px; color: rgba(251,247,242,0.78); font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 20px; border-top: 1px solid rgba(251,247,242,0.16); }
+    .hero-stats strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--gold); line-height: 1; }
+    .hero-stats span { font-size: 12px; color: rgba(251,247,242,0.72); }
+
+    /* Romantic Couples Showcase */
+    .sec { padding: 72px 0; }
+    .sec-cream { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 36px; }
+    .sec-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; margin: 0; }
+    .prepay-note {
+      font-size: 12.5px; color: var(--wine); background: var(--wine-soft);
+      padding: 8px 14px; border-radius: 6px; font-weight: 600;
+    }
+
+    .couples-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 760px) { .couples-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) { .couples-grid { grid-template-columns: repeat(3, 1fr); } }
+    .c-card {
+      background: var(--card); border: 1px solid var(--line); padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .c-card.featured { background: var(--wine); color: #FBF7F2; border-color: var(--wine); }
+    .c-card.featured .c-desc { color: rgba(251,247,242,0.78); }
+    .c-card.featured .c-tag { background: rgba(194,150,98,0.2); color: var(--gold); }
+    .c-card.featured .c-foot { border-top-color: rgba(251,247,242,0.16); }
+    .c-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .c-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; padding: 4px 10px; background: var(--wine-soft); color: var(--wine); }
+    .c-dur { font-size: 12.5px; opacity: 0.72; font-weight: 600; }
+    .c-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 27px; line-height: 1.15; margin: 0 0 10px; }
+    .c-desc { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .c-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .c-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Interactive Massage + Addons Constructor */
+    .builder-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 920px) { .builder-grid { grid-template-columns: 1.3fr 0.7fr; } }
+    .dur-switch { display: inline-flex; border: 1px solid var(--wine); margin-bottom: 20px; background: var(--card); }
+    .d-btn { padding: 10px 20px; border: none; background: transparent; color: var(--wine); font-weight: 600; font-size: 13.5px; }
+    .d-btn.active { background: var(--wine); color: #fff; }
+
+    .m-list { background: var(--card); border: 1px solid var(--line); }
+    .m-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 18px 22px; border-bottom: 1px solid var(--line); cursor: pointer; transition: 0.15s;
+    }
+    .m-row:last-child { border-bottom: none; }
+    .m-row:hover { background: #FAF5F0; }
+    .m-row.active { background: var(--wine-soft); }
+    .m-row h4 { margin: 0 0 3px; font-size: 16px; font-weight: 600; }
+    .m-row p { margin: 0; font-size: 13px; color: var(--muted); }
+    .m-price { font-size: 17px; font-weight: 700; color: var(--wine); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .addon-panel { background: var(--card); border: 1px solid var(--wine); padding: 26px; }
+    .addon-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin: 0 0 6px; }
+    .addon-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13.5px;
+    }
+    .addon-item input { accent-color: var(--wine); width: 16px; height: 16px; margin-right: 8px; }
+    .addon-sum {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--wine);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+
+    /* SPA Solo, Face & STYX Grid */
+    .tri-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .tri-grid { grid-template-columns: 1.25fr 0.75fr; } }
+    .panel { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+    .panel-title { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .s-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .s-line:last-child { border-bottom: none; }
+
+    /* Footer Contacts */
+    .contact-bar {
+      background: var(--wine); color: #FBF7F2; padding: 44px 36px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    footer { padding: 26px 0 84px; font-size: 12.5px; color: var(--muted); }
+    @media (min-width: 768px) { footer { padding-bottom: 28px; } }
+    .mob-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(251,247,242,0.96); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px;
+    }
+    .mob-bar .btn { flex: 1; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap h-in">
+      <a href="#top" class="logo">MASSANTE</a>
+      <nav class="nav">
+        <a href="#couples">Для двоих</a>
+        <a href="#massage">Массаж и СПА-плюшки</a>
+        <a href="#spa">SPA и STYX</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn btn-sm">Онлайн-запись</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-split">
+      <div class="hero-left">
+        <div class="kicker">SPA-студия · Екатеринбург · ул. Фурманова, 103</div>
+        <h1>Искусство отдыха и <em>SPA для двоих</em></h1>
+        <p>
+          Романтические свидания со свечами, лепестками роз и шампанским, глубокий массаж тела и лица,
+          австрийское виски-пеленание STYX и таёжные SPA-ритуалы на улице Фурманова, 103.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn">Записаться в YCLIENTS</a>
+          <a href="#couples" class="btn btn-out">Программы на двоих</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="duo-preview">
+          <div class="duo-preview-tag">Хит для свидания · 105 минут</div>
+          <h2>«Гармония Любви» для двоих</h2>
+          <ul>
+            <li>Массаж тела 60 мин + массаж головы и стоп 30 мин</li>
+            <li>Тканевые маски для лица и ароматерапия</li>
+            <li>Натуральные свечи, лепестки роз, фрукты и шампанское</li>
+          </ul>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <strong class="serif" style="font-size:30px; color:var(--gold);">12 390 ₽</strong>
+            <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Забронировать</a>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>4.9 ★</strong><span>178 отзывов на 2ГИС</span></div>
+          <div><strong>2 590 ₽</strong><span>Пробный массаж лица</span></div>
+          <div><strong>STYX</strong><span>Австрия · стройность</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-cream" id="couples">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Свидание, годовщина или отдых с подругой</div>
+            <h2>Программы на двоих</h2>
+          </div>
+          <div class="prepay-note">Запись на парные программы по предоплате 50%</div>
+        </div>
+        <div class="couples-grid" id="couplesGrid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="massage">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Конструктор идеального сеанса</div>
+            <h2>Массаж тела + СПА-плюшки</h2>
+          </div>
+          <p style="margin:0; max-width:440px; color:var(--muted);">Выберите длительность и вид массажа, а справа отметьте приятные дополнения — цена посчитается сразу.</p>
+        </div>
+
+        <div class="dur-switch" id="durSwitch">
+          <button type="button" class="d-btn active" data-dur="60">Сеанс 60 минут</button>
+          <button type="button" class="d-btn" data-dur="90">Сеанс 90 минут</button>
+        </div>
+
+        <div class="builder-grid">
+          <div class="m-list" id="massageList"></div>
+
+          <aside class="addon-panel">
+            <h3>СПА-плюшки к сеансу</h3>
+            <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">Отметьте, что добавить к выбранному массажу:</p>
+            <div id="addonsList"></div>
+            <div class="addon-sum">
+              <div>
+                <div style="font-size:12px; color:var(--muted);" id="sumLabel">Классический (60 мин)</div>
+                <strong class="serif" style="font-size:32px; color:var(--wine);" id="sumTotal">3 090 ₽</strong>
+              </div>
+              <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn btn-sm">Записаться</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-cream" id="spa">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Глубокое восстановление</div>
+            <h2>SPA-программы, лицо и стройность STYX</h2>
+          </div>
+        </div>
+
+        <div class="tri-grid">
+          <div class="panel">
+            <h3 class="panel-title">SPA-программы</h3>
+            <div id="spaList"></div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:24px;">
+            <div class="panel">
+              <h3 class="panel-title">Уход за лицом</h3>
+              <div id="faceList"></div>
+            </div>
+            <div class="panel" style="border-color:var(--wine);">
+              <h3 class="panel-title" style="color:var(--wine);">Программы стройности STYX</h3>
+              <div id="styxList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="contacts">
+      <div class="wrap">
+        <div class="contact-bar">
+          <div>
+            <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.16em; color:var(--gold); font-weight:700; margin-bottom:8px;">Ждём вас в Massante</div>
+            <h2 class="serif" style="font-size:38px; line-height:1.08; margin:0 0 8px; color:#fff;">Екатеринбург, ул. Фурманова, 103</h2>
+            <div style="color:rgba(251,247,242,0.78);">Телефон: <a href="tel:+79126466630" style="color:#fff; font-weight:600;">+7 (912) 646-66-30</a> · Рейтинг 4.9 на 2ГИС (178 отзывов)</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn btn-gold">Онлайн-запись YCLIENTS</a>
+            <a href="https://t.me/+79126466630" target="_blank" rel="noopener" class="btn btn-out" style="color:#fff; border-color:rgba(255,255,255,0.3);">Telegram</a>
+            <a href="https://wa.me/79126466630" target="_blank" rel="noopener" class="btn btn-out" style="color:#fff; border-color:rgba(255,255,255,0.3);">WhatsApp</a>
+            <a href="https://2gis.ru/ekaterinburg/firm/70000001067959204" target="_blank" rel="noopener" class="btn btn-out" style="color:#fff; border-color:rgba(255,255,255,0.3);">2ГИС</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <div>© Massante · Студия массажа и SPA · Екатеринбург, ул. Фурманова, 103</div>
+      <div>Онлайн-запись YCLIENTS · 4.9 ★ на 2ГИС</div>
+    </div>
+  </footer>
+
+  <div class="mob-bar">
+    <a href="tel:+79126466630" class="btn btn-out btn-sm">Позвонить</a>
+    <a href="https://n871236.yclients.com" target="_blank" rel="noopener" class="btn btn-sm">Запись YCLIENTS</a>
+  </div>
+
+  <script>
+    const DATA = {"spa": [{"title": "SPA «Секрет Афродиты»", "dur": "45 мин", "desc": "Скрабирование + Обёртывание", "price": "3 290 ₽", "num": 3290}, {"title": "SPA «Искушение»", "dur": "90 мин", "desc": "Массаж 60 минут + Обёртывание (на выбор)", "price": "4 490 ₽", "num": 4490}, {"title": "SPA «Второе дыхание»", "dur": "105 мин", "desc": "Скрабирование + Обёртывание + Массаж 60 минут + Крем", "price": "6 190 ₽", "num": 6190}, {"title": "SPA «Таёжная»", "dur": "150 мин", "desc": "Массаж 60 минут · 2 скрабирования + обёртывание с можжевеловым составом · Крем · 2 аромамасла к сеансу · 2 маски для лица · Чай в комнату", "price": "13 890 ₽", "num": 13890}, {"title": "SPA «Шоколадный рай»", "dur": "150 мин", "desc": "Массаж 60 минут · 2 скрабирования + обёртывание с шоколадным составом · Крем · 2 аромамасла к сеансу · 2 маски для лица · Чай в комнату", "price": "13 890 ₽", "num": 13890}], "body": [{"title": "Классический массаж", "p60": "3 090 ₽", "p90": "4 190 ₽", "n60": 3090, "n90": 4190, "desc": "Снятие мышечного напряжения, восстановление тонуса и общего самочувствия"}, {"title": "Релаксирующий массаж", "p60": "3 090 ₽", "p90": "4 190 ₽", "n60": 3090, "n90": 4190, "desc": "Мягкая проработка тела для глубокого отдыха и перезагрузки нервной системы"}, {"title": "Лимфодренажный массаж", "p60": "3 090 ₽", "p90": "4 190 ₽", "n60": 3090, "n90": 4190, "desc": "Выведение лишней жидкости, снятие отёчности и ощущение лёгкости"}, {"title": "Антицеллюлитный массаж", "p60": "3 290 ₽", "p90": "4 390 ₽", "n60": 3290, "n90": 4390, "desc": "Интенсивная проработка проблемных зон для гладкости и упругости кожи"}, {"title": "Спортивный массаж", "p60": "3 290 ₽", "p90": "4 390 ₽", "n60": 3290, "n90": 4390, "desc": "Глубокая работа с мышцами и фасциями после нагрузок и тренировок"}], "couples": [{"title": "«Лёгкость и Баланс»", "dur": "90 мин", "tag": "Для двоих", "desc": "Массаж тела 60 мин · Массаж стоп 15 мин · Ароматерапия · Тканевые маски для лица · Чайная церемония с полезными сладостями", "price": "8 990 ₽"}, {"title": "«Восстановление и Расслабление»", "dur": "105–120 мин", "tag": "Для двоих", "desc": "Массаж тела 90 мин · Парафинотерапия рук или стоп · Тканевые маски для лица · Ароматерапия · Чайная церемония с полезными сладостями", "price": "10 790 ₽"}, {"title": "«Первое свидание»", "dur": "105 мин", "tag": "Романтическая", "desc": "Массаж тела 60 мин · Массаж головы и стоп 30 мин · Тканевые маски для лица · Ароматерапия · Натуральные свечи и лепестки роз · Фруктовая тарелка · Чайная церемония", "price": "11 390 ₽"}, {"title": "«Пробуждение Энергии»", "dur": "105 мин", "tag": "Для двоих", "desc": "Массаж тела 45 мин · Массаж стоп 15 мин · Массаж лица 30 мин · Тканевая маска для лица · Ароматерапия · Чайная церемония с полезными сладостями", "price": "11 990 ₽"}, {"title": "«Гармония Любви»", "dur": "105 мин", "tag": "Романтическая · Шампанское", "desc": "Массаж тела 60 мин · Массаж головы и стоп 30 мин · Тканевые маски для лица · Ароматерапия · Натуральные свечи и лепестки роз · Фруктовая тарелка · Шампанское", "price": "12 390 ₽"}], "face": [{"title": "Пробный массаж лица (45 мин)", "desc": "Сгладить рельеф, избавиться от отёчности, замедлить увядание и улучшить цвет лица", "price": "2 590 ₽", "badge": "Первый визит"}, {"title": "Массаж лица (45 мин)", "desc": "Сгладить рельеф, избавиться от отёчности, замедлить увядание и улучшить цвет лица", "price": "3 090 ₽", "badge": "Основной сеанс"}], "styx": [{"title": "Виски-пеленание STYX Local", "desc": "Австрийское бандажное обёртывание на выбранные зоны. Показания: целлюлит, растяжки, снижение тонуса и упругости кожи, отёчность, переутомление.", "price": "5 400 ₽"}, {"title": "Виски-пеленание STYX Total", "desc": "Полное австрийское бандажное обёртывание STYX. Коррекция фигуры, лифтинг кожи, детокс-эффект и глубокое восстановление работоспособности.", "price": "6 000 ₽"}], "addons": [{"title": "Натуральное эфирное масло к сеансу", "price": "100 ₽", "num": 100}, {"title": "Тканевая маска для лица", "price": "250 ₽", "num": 250}, {"title": "Парафинотерапия рук или стоп", "price": "600 ₽", "num": 600}, {"title": "Массаж головы или стоп 15 мин", "price": "790 ₽", "num": 790}, {"title": "Обёртывание / скрабирование тела", "price": "1 500 ₽", "num": 1500}]};
+    const BOOK = "https://n871236.yclients.com";
+    let dur = 60, selIdx = 0;
+    const pickedAddons = new Set();
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    document.getElementById("couplesGrid").innerHTML = DATA.couples.map((c, i) => `
+      <article class="c-card ${i === 4 ? "featured" : ""}">
+        <div>
+          <div class="c-top"><span class="c-tag">${esc(c.tag)}</span><span class="c-dur">${esc(c.dur)}</span></div>
+          <h3>${esc(c.title)}</h3>
+          <p class="c-desc">${esc(c.desc)}</p>
+        </div>
+        <div class="c-foot">
+          <span class="c-price">${esc(c.price)}</span>
+          <a href="${BOOK}" target="_blank" rel="noopener" class="btn ${i === 4 ? "btn-gold" : "btn-out"} btn-sm">Выбрать дату</a>
+        </div>
+      </article>
+    `).join("");
+
+    function renderBuilder() {
+      document.getElementById("massageList").innerHTML = DATA.body.map((m, i) => `
+        <div class="m-row ${i === selIdx ? "active" : ""}" data-mi="${i}">
+          <div><h4>${esc(m.title)} (${dur} мин)</h4><p>${esc(m.desc)}</p></div>
+          <span class="m-price">${dur === 60 ? m.p60 : m.p90}</span>
+        </div>
+      `).join("");
+
+      const base = DATA.body[selIdx];
+      let total = dur === 60 ? base.n60 : base.n90;
+      pickedAddons.forEach(ai => total += DATA.addons[ai].num);
+      document.getElementById("sumLabel").textContent = `${base.title} (${dur} мин)` + (pickedAddons.size ? ` + ${pickedAddons.size} доп.` : "");
+      document.getElementById("sumTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
+    }
+
+    document.getElementById("addonsList").innerHTML = DATA.addons.map((a, i) => `
+      <label class="addon-item">
+        <span><input type="checkbox" data-ai="${i}" />${esc(a.title)}</span>
+        <strong style="white-space:nowrap;">+${esc(a.price)}</strong>
+      </label>
+    `).join("");
+
+    document.getElementById("durSwitch").addEventListener("click", e => {
+      const b = e.target.closest("[data-dur]");
+      if (!b) return;
+      dur = Number(b.dataset.dur);
+      document.querySelectorAll(".d-btn").forEach(x => x.classList.toggle("active", x === b));
+      renderBuilder();
+    });
+    document.getElementById("massageList").addEventListener("click", e => {
+      const r = e.target.closest("[data-mi]");
+      if (!r) return;
+      selIdx = Number(r.dataset.mi);
+      renderBuilder();
+    });
+    document.getElementById("addonsList").addEventListener("change", e => {
+      const i = Number(e.target.dataset.ai);
+      if (e.target.checked) pickedAddons.add(i); else pickedAddons.delete(i);
+      renderBuilder();
+    });
+
+    document.getElementById("spaList").innerHTML = DATA.spa.map(s => `
+      <div class="s-line">
+        <div>
+          <div style="font-weight:600; font-size:15.5px;">${esc(s.title)} <span style="font-weight:500; font-size:12.5px; color:var(--wine);">· ${esc(s.dur)}</span></div>
+          <div style="font-size:13px; color:var(--muted); margin-top:4px;">${esc(s.desc)}</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div style="font-weight:700; font-size:16px; white-space:nowrap;">${esc(s.price)}</div>
+          <a href="${BOOK}" target="_blank" rel="noopener" style="font-size:12px; color:var(--wine); font-weight:600; text-decoration:underline;">Запись</a>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("faceList").innerHTML = DATA.face.map(f => `
+      <div class="s-line">
+        <div>
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--wine); font-weight:700;">${esc(f.badge)}</span>
+          <div style="font-weight:600; font-size:15px;">${esc(f.title)}</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:3px;">${esc(f.desc)}</div>
+        </div>
+        <strong style="font-size:16px; white-space:nowrap;">${esc(f.price)}</strong>
+      </div>
+    `).join("");
+
+    document.getElementById("styxList").innerHTML = DATA.styx.map(s => `
+      <div class="s-line">
+        <div>
+          <div style="font-weight:600; font-size:15px;">${esc(s.title)}</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:3px;">${esc(s.desc)}</div>
+        </div>
+        <strong style="font-size:16px; white-space:nowrap; color:var(--wine);">${esc(s.price)}</strong>
+      </div>
+    `).join("");
+
+    renderBuilder();
+  </script>
+</body>
+</html>
